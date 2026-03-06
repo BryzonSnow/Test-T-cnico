@@ -24,7 +24,7 @@ Antes de ejecutar el proyecto, asegúrate de tener instalado:
 **1. Clonar el repositorio e instalar dependencias:**
 ```bash
 git clone https://github.com/BryzonSnow/Test-T-cnico
-cd task-api-final
+cd Test-T-cnico
 npm install
 ```
 **2. Configurar Variables de Entorno:**
@@ -54,11 +54,11 @@ npm run test
 ```
 
 ## Endpoints Principales
-La API expone los siguientes endpoints:
+La API expone los siguientes endpoints (todos bajo el prefijo `/api/v1`):
 
-- POST /tasks - Crea una nueva tarea.
-- GET /tasks - Lista todas las tareas (soporta filtros ?status= y ?priority=).
-- GET /tasks/:id - Obtiene el detalle de una tarea específica.
-- PATCH /tasks/:id - Actualiza los datos de una tarea.
-- PATCH /tasks/:id/status - Modifica únicamente el estado de una tarea.
-- DELETE /tasks/:id - Elimina una tarea.
+- `POST /api/v1/tasks` - Crea una nueva tarea.
+- `GET /api/v1/tasks` - Lista todas las tareas (soporta filtros `?status=` y `?priority=`).
+- `GET /api/v1/tasks/:id` - Obtiene el detalle de una tarea específica.
+- `PATCH /api/v1/tasks/:id` - Actualiza los datos de una tarea.
+- `PATCH /api/v1/tasks/:id/status` - Modifica únicamente el estado de una tarea.
+- `DELETE /api/v1/tasks/:id` - Elimina una tarea.
