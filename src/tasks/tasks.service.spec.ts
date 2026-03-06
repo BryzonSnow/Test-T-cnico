@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/unbound-method */
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
 import { Test, TestingModule } from '@nestjs/testing';
 import { TasksService } from './tasks.service';
 import { PrismaService } from '../prisma.service';
 import { NotFoundException } from '@nestjs/common';
 import { TaskStatus, TaskPriority } from '@prisma/client';
 
-// Mockeamos el servicio de Prisma para evitar tocar la base de datos real durante los tests
 const mockPrismaService = {
   task: {
     create: jest.fn(),
@@ -32,7 +33,7 @@ describe('TasksService', () => {
   });
 
   afterEach(() => {
-    jest.clearAllMocks(); // Limpiamos los mocks después de cada prueba
+    jest.clearAllMocks(); 
   });
 
   it('debería estar definido', () => {
@@ -41,20 +42,20 @@ describe('TasksService', () => {
 
   describe('findOne', () => {
     it('debería retornar una tarea si existe', async () => {
-      const mockTask = { 
-        id: 1, 
-        title: 'Test', 
-        description: null, 
-        status: TaskStatus.pending, 
+      const mockTask = {
+        id: 1,
+        title: 'Test',
+        description: null,
+        status: TaskStatus.pending,
         priority: TaskPriority.medium,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
       };
-      
+
       jest.spyOn(prisma.task, 'findUnique').mockResolvedValue(mockTask);
 
       const result = await service.findOne(1);
-      
+
       expect(result).toEqual(mockTask);
       expect(prisma.task.findUnique).toHaveBeenCalledWith({ where: { id: 1 } });
     });
@@ -68,19 +69,25 @@ describe('TasksService', () => {
 
   describe('create', () => {
     it('debería crear y retornar una tarea', async () => {
-      const dto = { title: 'Nueva tarea', description: 'Test', priority: TaskPriority.high };
-      const mockCreatedTask = { 
-        id: 1, 
-        ...dto, 
+      const dto = {
+        title: 'Nueva tarea',
+        description: 'Test',
+        priority: TaskPriority.high,
+      };
+      const mockCreatedTask = {
+        id: 1,
+        ...dto,
         status: TaskStatus.pending,
         createdAt: new Date(),
-        updatedAt: new Date()
+        updatedAt: new Date(),
       };
-      
-      jest.spyOn(prisma.task, 'create').mockResolvedValue(mockCreatedTask as any);
+
+      jest
+        .spyOn(prisma.task, 'create')
+        .mockResolvedValue(mockCreatedTask as any);
 
       const result = await service.create(dto as any);
-      
+
       expect(result).toEqual(mockCreatedTask);
       expect(prisma.task.create).toHaveBeenCalledWith({ data: dto });
     });
@@ -88,25 +95,27 @@ describe('TasksService', () => {
 
   describe('findAll', () => {
     it('debería retornar un arreglo de tareas filtrado', async () => {
-      const mockTasks = [{ 
-        id: 1, 
-        title: 'Test', 
-        status: TaskStatus.done, 
-        priority: TaskPriority.low,
-        description: null,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      }];
-      
+      const mockTasks = [
+        {
+          id: 1,
+          title: 'Test',
+          status: TaskStatus.done,
+          priority: TaskPriority.low,
+          description: null,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
+      ];
+
       jest.spyOn(prisma.task, 'findMany').mockResolvedValue(mockTasks);
 
       const filterDto = { status: TaskStatus.done };
       const result = await service.findAll(filterDto);
-      
+
       expect(result).toEqual(mockTasks);
       expect(prisma.task.findMany).toHaveBeenCalledWith({
         where: { status: TaskStatus.done },
-        orderBy: { createdAt: 'desc' }
+        orderBy: { createdAt: 'desc' },
       });
     });
   });

@@ -4,13 +4,18 @@ import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  
-  // Activa class-validator globalmente
-  app.useGlobalPipes(new ValidationPipe({
-    whitelist: true, // Elimina campos que no estén en el DTO
-    transform: true, // Transforma los payloads a las instancias de los DTOs
-  }));
+
+  app.setGlobalPrefix('api/v1');
+
+  app.enableCors();
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+    }),
+  );
 
   await app.listen(3000);
 }
-bootstrap();
+bootstrap().catch((err) => console.error(err));

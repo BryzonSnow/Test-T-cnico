@@ -5,7 +5,6 @@ import { TasksService } from './tasks.service';
 describe('TasksController', () => {
   let controller: TasksController;
 
-  // Creamos un mock del servicio para aislar el controlador
   const mockTasksService = {
     create: jest.fn(),
     findAll: jest.fn(),
@@ -21,7 +20,7 @@ describe('TasksController', () => {
       providers: [
         {
           provide: TasksService,
-          useValue: mockTasksService, // Usamos el mock en lugar del servicio real
+          useValue: mockTasksService, 
         },
       ],
     }).compile();

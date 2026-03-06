@@ -3,7 +3,7 @@ import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
 import { GetTasksFilterDto } from './dto/get-tasks-filter.dto';
 import { PrismaService } from '../prisma.service';
-import { TaskStatus } from '@prisma/client';
+import { Prisma, TaskStatus } from '@prisma/client';
 
 @Injectable()
 export class TasksService {
@@ -17,8 +17,9 @@ export class TasksService {
 
   async findAll(filterDto: GetTasksFilterDto) {
     const { status, priority } = filterDto;
-    
-    const where: any = {};
+
+    const where: Prisma.TaskWhereInput = {};
+
     if (status) where.status = status;
     if (priority) where.priority = priority;
 
@@ -37,7 +38,7 @@ export class TasksService {
   }
 
   async update(id: number, updateTaskDto: UpdateTaskDto) {
-    await this.findOne(id); // Validar que existe
+    await this.findOne(id);
     return this.prisma.task.update({
       where: { id },
       data: updateTaskDto,
